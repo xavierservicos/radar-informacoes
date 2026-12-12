@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radar de Informações</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.json">
+<style>
+  * { box-sizing: border-box; margin: 0; font-family: system-ui, sans-serif; }
+  body { background: #0b1220; color: #e8eef7; padding: 16px; max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .sub { color: #8fa3bf; font-size: 14px; margin-bottom: 16px; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; padding: 14px; border-radius: 12px; border: 1px solid #24344f; background: #121c30; color: #fff; font-size: 16px; }
+  button { padding: 14px 18px; border: 0; border-radius: 12px; background: #22c55e; color: #06210f; font-weight: 700; font-size: 16px; }
+  .atalhos { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .atalhos button { background: #1b2a45; color: #cfe0f5; padding: 8px 12px; font-size: 14px; font-weight: 500; }
+  .card { background: #121c30; border: 1px solid #24344f; border-radius: 16px; padding: 16px; margin-top: 14px; }
+  .numeros { display: flex; gap: 12px; text-align: center; }
+  .numeros div { flex: 1; }
+  .numeros b { font-size: 28px; display: block; color: #22c55e; }
+  .numeros span { font-size: 12px; color: #8fa3bf; }
+  .grafico { display: flex; align-items: flex-end; gap: 2px; height: 70px; margin-top: 10px; }
+  .grafico i { flex: 1; background: #22c55e; border-radius: 2px 2px 0 0; min-height: 2px; }
+  .grafico i.ultima { background: #facc15; }
+  .legenda { font-size: 12px; color: #8fa3bf; margin-top: 6px; }
+  h2 { font-size: 16px; margin-bottom: 10px; }
+  .noticia { padding: 10px 0; border-top: 1px solid #24344f; }
+  .noticia:first-of-type { border-top: 0; }
+  .noticia a { color: #e8eef7; text-decoration: none; font-weight: 600; }
+  .meta { font-size: 12px; color: #8fa3bf; margin-top: 4px; }
+  .selo { background: #14532d; color: #86efac; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+  .tendencia { font-size: 15px; line-height: 1.5; }
+  .barra { height: 10px; background: #24344f; border-radius: 999px; overflow: hidden; margin: 10px 0; }
+  .barra i { display: block; height: 100%; background: linear-gradient(90deg, #22c55e, #facc15, #ef4444); }
+  .sociais { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sociais a { background: #1b2a45; color: #cfe0f5; padding: 10px 14px; border-radius: 999px; text-decoration: none; font-size: 14px; }
+  #status { color: #8fa3bf; margin-top: 14px; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>📡 Radar de Informações</h1>
+<p class="sub">Digite um termo e veja tudo que saiu hoje sobre ele, cruzado entre as fontes, com previsão do que vem a seguir.</p>
+<form id="busca">
+  <input id="termo" placeholder="Ex.: Esmeraldas MG" autocomplete="off" required>
+  <button type="submit">Buscar</button>
+</form>
+<div class="atalhos">
+  <button data-termo="Esmeraldas MG">Esmeraldas MG</button>
+  <button data-termo="Belo Horizonte">Belo Horizonte</button>
+  <button data-termo="BR-040">BR-040</button>
+  <button data-termo="Atlético Mineiro">Atlético Mineiro</button>
+</div>
+<p id="status"></p>
+<main id="resultado"></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
